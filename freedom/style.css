@@ -1,0 +1,158 @@
+@charset "utf-8";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #e6e5e5;
+}
+
+#wrapper {
+  width: 900px;
+  padding: 0 50px;
+  margin: 0 auto;
+}
+
+#container {
+  background: #fff;
+  padding: 0 170px;
+  position: relative;
+}
+
+/* ヘッダー内を横並びにして中央揃えにする */
+header.header-flex {
+  background: #fff;
+  padding: 90px 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px; /* 見出しと画像の隙間 */
+}
+
+h1 {
+  color: #635f5f;
+  font-size: 4em;
+  font-weight: bold;
+  margin: 0;
+  line-height: 1;
+}
+
+/* モーダル起動用の画像の装飾（必要に応じてサイズ変更してください） */
+.modal-trigger img {
+  display:inline-block;
+  vertical-align: middle;
+  width: auto;
+  height: 4em;
+  border: 3px solid #635f5f;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.2s
+}
+
+/* フローティングメニューの全体枠 */
+nav#floating-nav {
+  position: absolute;
+  top: 100px;
+  right: -50px;
+  z-index: 100;
+}
+
+nav#floating-nav ul {
+  padding: 0;
+  margin: 0;
+  list-style-type: none;
+}
+
+nav#floating-nav > ul > li {
+  position: relative;
+}
+
+/* 1階層目のメニューリンク */
+nav#floating-nav a {
+  display: block;
+  background: #635f5f;
+  width: 150px;
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid #777;
+  padding: 20px;
+}
+
+nav#floating-nav a:hover {
+  background: #504e4e;
+}
+
+/* 2階層目（下へ展開するドロップダウン）の初期設定 */
+nav#floating-nav ul ul {
+  display: none;
+  position: absolute;
+  top: 100%;     /* メニュー1の真下に表示 */ 
+  width: 150px;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.15);
+  z-index: 110;
+}
+
+nav#floating-nav ul ul li {
+  border-bottom: 1px solid #777;
+}
+
+nav#floating-nav ul ul li:last-child {
+  border-bottom: none;
+}
+
+main p {
+  padding-bottom: 50px;
+  line-height: 2em;
+  color: #635f5f;
+}
+
+/* ==========================================
+   モーダル用のCSS
+========================================== */
+#bg {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* 少し暗くしました */
+  z-index: 1000; /* 手前に表示 */
+}
+
+#photo {
+  position: fixed; /* absoluteからfixedに変更し、スクロールしても画面中央に固定 */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+  width: 640px;
+  height: 420px;
+  z-index: 1001; /* 背景よりさらに手前に */
+}
+
+#photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 5px solid #fff;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* 画像サイズ調整 */
+img {
+  object-fit: cover;
+}
+
+li img {
+  width: 100px;
+  height: 100px;
+}
+
+#photo img {
+  width: 100%;
+  height: 100%;
+}
